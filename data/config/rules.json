@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "name": "发票报销预审规则（可配置示例）",
+    "version": "v3",
+    "effective_date": "2026-01-01",
+    "updated_at": "2026-12-20",
+    "disclaimer": "本规则集为课程演示用可配置参数（金额单位：元），不代表任何学校真实规定。修改本文件即可调整预审口径，无需改代码；报销时限以批次报销日期为基准；required_extra_fields 中的非关键字段缺失时命中 R102 转人工复核。"
+  },
+  "reimbursing_entity": {
+    "buyer_name": "广州商学院",
+    "buyer_tax_id": "52440000779214319D"
+  },
+  "amount_tolerance": "0.01",
+  "invoice_validity_days": 180,
+  "allow_future_date": false,
+  "single_invoice_limit": {
+    "default": "5000.00",
+    "餐饮": "500.00",
+    "交通": "1000.00",
+    "住宿费": "800.00",
+    "会议费": "3000.00",
+    "培训费": "2000.00",
+    "办公费": "2000.00",
+    "通讯费": "500.00"
+  },
+  "lodging_standard_by_category": {
+    "教师": "800.00",
+    "其他人员": "500.00"
+  },
+  "lodging_night_units": ["天", "晚", "间夜"],
+  "batch_total_limit": "20000.00",
+  "allowed_expense_types": ["餐饮", "交通", "住宿费", "会议费", "培训费", "办公费", "通讯费"],
+  "required_extra_fields": ["amount_excluding_tax", "tax_amount", "buyer_tax_id", "seller_tax_id"],
+  "expense_types_requiring_note": {
+    "餐饮": "餐饮费报销须填写事由说明（如：因公工作餐）"
+  },
+  "duplicate": {
+    "fuzzy_seller_similarity": 0.85,
+    "fuzzy_date_window_days": 3
+  },
+  "split_invoice": {
+    "window_days": 3
+  },
+  "seller_normalize": {
+    "strip_prefixes": ["中国石化销售股份有限公司广东"]
+  },
+  "risk_weights": {
+    "missing_key_field": 25,
+    "low_confidence": 15,
+    "amount_inconsistent": 30,
+    "duplicate": 35,
+    "reimbursement_violation": 20,
+    "limit_exceeded": 20,
+    "date_invalid": 20,
+    "buyer_mismatch": 25
+  }
+}

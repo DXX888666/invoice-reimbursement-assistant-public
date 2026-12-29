@@ -1,0 +1,31 @@
+# 密钥与本地配置
+.env
+frontend/.env*
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# Node
+frontend/node_modules/
+
+# 运行期数据（数据库、上传文件、索引缓存）
+data/app.db
+data/uploads/
+data/index/
+data/embedding_cache.json
+
+# 真实票据及派生数据（仅本地保留，不纳入 Git 远程仓库）
+data/invoices/
+data/ground_truth/
+data/报销清单.xls
+data/exports/
+
+# IDE / 系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
